@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: marketing_sources
+    description: "Marketing Bronze source tables"
+    database: |
+      {% if target.name == "dev" -%} DEV_MARKETING_WAREHOUSE
+      {% elif target.name == "uat" -%} UAT_MARKETING_WAREHOUSE
+      {% elif target.name == "prod" -%} PROD_MARKETING_WAREHOUSE        
+      {% else -%} invalid_database        
+      {% endif %}
+
+    schema: BRONZE_MRKT
+    tables:
+      - name: raw_customers
+        description: "Raw customer information"
+      - name: raw_products
+        description: "Raw product information"
+      - name: raw_orders
+        description: "Raw order information"
+      - name: raw_order_items
+        description: "Raw order item information"
