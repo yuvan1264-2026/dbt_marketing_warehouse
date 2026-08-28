@@ -4,9 +4,9 @@ sources:
   - name: marketing_sources
     description: "Marketing Bronze source tables"
     database: |
-      {% if target.name == "dev" -%} DEV_MARKETING_WAREHOUSE
-      {% elif target.name == "uat" -%} UAT_MARKETING_WAREHOUSE
-      {% elif target.name == "prod" -%} PROD_MARKETING_WAREHOUSE        
+      {% if target.name == "dev" -%} DEV_MARKETING
+      {% elif target.name == "uat" -%} UAT_MARKETING
+      {% elif target.name == "prod" -%} PROD_MARKETING        
       {% else -%} invalid_database        
       {% endif %}
 
